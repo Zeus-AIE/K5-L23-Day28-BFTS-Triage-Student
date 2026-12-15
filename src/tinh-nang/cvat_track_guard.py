@@ -388,7 +388,7 @@ def _apply_fix_in_memory(fx: dict, seq: dict, row_idx: int) -> int | None:
 
 
 def parse_fixes_csv(csv_path: str | Path) -> list[dict]:
-    """Đọc tệp fixes.csv theo đúng định dạng cột op,seq,track,a1,a2,a3,a4."""
+    """Đọc tệp fixes.csv theo định dạng cột op,seq,track,a1,a2,a3[,a4]."""
     with open(csv_path, newline="", encoding="utf-8-sig") as f:
         rows = list(csv.reader(f))
     rows = [[c.strip() for c in r] for r in rows if any(c.strip() for c in r)]
@@ -396,8 +396,8 @@ def parse_fixes_csv(csv_path: str | Path) -> list[dict]:
         return []
     header = rows[0]
     expected = ["op", "seq", "track", "a1", "a2", "a3", "a4"]
-    if header[:7] != expected:
-        raise ValueError(f"Tiêu đề fixes.csv phải bắt đầu bằng {','.join(expected)}")
+    if header[:6] != expected[:6] or (len(header) >= 7 and header[6] != "a4"):
+        raise ValueError("Tiêu đề fixes.csv phải bắt đầu bằng op,seq,track,a1,a2,a3[,a4]")
     out = []
     for r in rows[1:]:
         padded = r[:7] + [""] * max(0, 7 - len(r))

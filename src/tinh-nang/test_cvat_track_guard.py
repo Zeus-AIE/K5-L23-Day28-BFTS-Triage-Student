@@ -131,6 +131,24 @@ def test_dry_run_rejects_over_30_and_invalid_rows():
     assert out["rows"][30]["errors"] == ["vượt 30 dòng, không chấm"]
 
 
+def test_parse_fixes_csv_accepts_6_and_7_columns(tmp_path):
+    csv6 = tmp_path / "fixes6.csv"
+    csv6.write_text("op,seq,track,a1,a2,a3\nset_class,sequence_01,1116,1,,\n", encoding="utf-8")
+    rows6 = guard.parse_fixes_csv(csv6)
+    assert len(rows6) == 1
+    assert rows6[0] == {"op": "set_class", "seq": "sequence_01", "track": "1116", "a1": "1", "a2": "", "a3": "", "a4": ""}
+
+    csv7 = tmp_path / "fixes7.csv"
+    csv7.write_text("op,seq,track,a1,a2,a3,a4\ndelete_label,sequence_01,1385,48,55,,\n", encoding="utf-8")
+    rows7 = guard.parse_fixes_csv(csv7)
+    assert len(rows7) == 1 and rows7[0]["a2"] == "55" and rows7[0]["a4"] == ""
+
+    bad = tmp_path / "bad.csv"
+    bad.write_text("op,seq,badcol,a1,a2,a3\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        guard.parse_fixes_csv(bad)
+
+
 def test_scan_student_pack_integration():
     try:
         pack = find_pack()
