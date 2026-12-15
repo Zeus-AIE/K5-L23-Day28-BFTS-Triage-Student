@@ -1,0 +1,14 @@
+op,seq,track,a1,a2,a3
+split,sequence_01,1329,38,,
+split,sequence_01,1324,38,,
+merge,sequence_01,1329,30002,
+merge,sequence_01,1324,30001,
+set_class,sequence_01,1116,1,,
+set_size,sequence_04,1351,3.95,1.82,1.58
+delete_label,sequence_01,1385,48,55,
+delete_label,sequence_01,1434,56,59,
+set_yaw,sequence_01,1121,0,1.55,
+set_yaw,sequence_01,1121,1,1.55,
+set_yaw,sequence_01,1121,2,1.55,
+set_yaw,sequence_01,1121,3,1.55,
+set_yaw,sequence_01,1121,4,1.55,
